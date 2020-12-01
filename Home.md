@@ -55,10 +55,10 @@
     1. Command: `python manage.py import-program-outcome-data`
     2. Requirements:
         - FETPIP data export from IKM, via an information request. Information request must be performed manually on a yearly basis. See https://ikm.ucf.edu/information-requests/. Excel file provided by IKM must be sanitized manually to:
-        - Remove information not specific to UCF (“School” column value !== “UCF”)
-        - Move CIPs from the “Program” column to a new, separate column, named “CIP”.
-        - Add a dot “.” separator after the 2nd digit of all CIPs
-        - Export to CSV
+            1. Remove information not specific to UCF (“School” column value !== “UCF”)
+            2. Move CIPs from the “Program” column to a new, separate column, named “CIP”.
+            3. Add a dot “.” separator after the 2nd digit of all CIPs
+            4. Export to CSV
 7. Import Bureau of Labor Statistics (BLS) employment projection data for programs:
     1. Command: `python manage.py import-projection-data`
     2. Requirements:
