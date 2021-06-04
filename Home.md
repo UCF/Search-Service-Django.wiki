@@ -24,7 +24,6 @@
 2. SOCs: `python manage.py loaddata soc`
 3. Program college and tuition overrides: `python manage.py loaddata programs`
 
-
 #### Run program importers
 
 1. Import programs from APIM
@@ -47,11 +46,14 @@
     1. Command: `python manage.py import-tuition`
     2. Requirements:
         - URL of the tuition JSON feed, provided by Student Accounts
-5. Import occupational codes (SOCs) and map them to CIPs:
+5. Import Classification of Instructional Program (CIP) Codes:
+    1. Download the CIP codes from the [NCES website](https://nces.ed.gov/ipeds/cipcode/default.aspx?y=56). Press search with the search box empty, and then download the CSV on the next page. **Do not modify the CSV**.
+    2. Command: `python manage.py import-cip filename.csv --cip-version=[2010,2020]`. Adjust the CIP Version based on what you're importing.
+6. Import occupational codes (SOCs) and map them to CIPs:
     1. Command: python manage.py import-soc
     2. Requirements:
         - CSV file of SOC codes + CIP code mappings, acquired from the [NCES website](https://nces.ed.gov/ipeds/cipcode/resources.aspx?y=55) ("look for SOC to CIP Crosswalk"). The lines above the headings will need to be removed, and the headings renamed to: `CIP Code` , `CIP Title`, `SOC Code` and `SOC Title`.
-6. Import program outcome data (using FETPIP data set from IKM):
+7. Import program outcome data (using FETPIP data set from IKM):
     1. Command: `python manage.py import-program-outcome-data`
     2. Requirements:
         - FETPIP data export from IKM, via an information request. Information request must be performed manually on a yearly basis. See https://ikm.ucf.edu/information-requests/. Excel file provided by IKM must be sanitized manually to:
@@ -59,11 +61,11 @@
             2. Move CIPs from the “Program” column to a new, separate column, named “CIP”.
             3. Add a dot “.” separator after the 2nd digit of all CIPs
             4. Export to CSV
-7. Import Bureau of Labor Statistics (BLS) employment projection data for programs:
+8. Import Bureau of Labor Statistics (BLS) employment projection data for programs:
     1. Command: `python manage.py import-projection-data`
     2. Requirements:
         - CSV file of BLS employment projection data, which can be downloaded [from the BLS website](https://data.bls.gov/projections/occupationProj). All the columns right of "Occupational Openings" can be removed, and the columns renamed to `title`, `code`, `begin`, `end`, `change`, `change_perc` and `openings`.
-8. Run teledata importers
+9. Run teledata importers
     1. Import all teledata:
     2. Requirements:
         - Must be run from a machine with permissions to access our teledata staging table
