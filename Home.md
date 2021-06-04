@@ -52,7 +52,7 @@
 6. Import occupational codes (SOCs) and map them to CIPs:
     1. Command: python manage.py import-soc
     2. Requirements:
-        - CSV file of SOC codes + CIP code mappings, acquired from the [NCES website](https://nces.ed.gov/ipeds/cipcode/resources.aspx?y=55) ("look for SOC to CIP Crosswalk"). The lines above the headings will need to be removed, and the headings renamed to: `CIP Code` , `CIP Title`, `SOC Code` and `SOC Title`.
+        - CSV file of SOC codes + CIP code mappings, acquired from the [NCES website](https://nces.ed.gov/ipeds/cipcode/resources.aspx?y=55) ("look for SOC to CIP Crosswalk"). Choose the "CIP-SOC" sheet in the excel file, rename the headings to: `CIP Code` , `CIP Title`, `SOC Code` and `SOC Title` and save the sheet as a CSV.
 7. Import program outcome data (using FETPIP data set from IKM):
     1. Command: `python manage.py import-program-outcome-data`
     2. Requirements:
